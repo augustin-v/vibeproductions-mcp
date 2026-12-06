@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.vibeproductions/vibeproductions",
+  "title": "VibeProductions",
+  "description": "Make vertical AI drama episodes from one prompt: script, cast, sets, storyboard, video and voices.",
+  "version": "1.0.0",
+  "websiteUrl": "https://vibeproductions.app/mcp",
+  "repository": { "url": "https://github.com/augustin-v/vibeproductions-mcp", "source": "github" },
+  "icons": [{ "src": "https://vibeproductions.app/icon-512.png", "mimeType": "image/png", "sizes": ["512x512"] }],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://vibeproductions.app/api/mcp",
+      "headers": [
+        { "name": "Authorization", "description": "Bearer token: 'Bearer YOUR_API_KEY'. Create a key at https://vibeproductions.app/app/mcp", "isRequired": true, "isSecret": true }
+      ]
+    }
+  ]
+}
