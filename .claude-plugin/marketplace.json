@@ -1,0 +1,26 @@
+{
+  "name": "vibeproductions",
+  "owner": {
+    "name": "VibeProductions",
+    "email": "hello@vibeproductions.app"
+  },
+  "metadata": {
+    "description": "Make vertical AI drama episodes from Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "vibeproductions",
+      "source": "./",
+      "description": "Remote MCP server: one premise in, a finished vertical AI drama episode out (script, cast, sets, storyboard, video, voices, captions).",
+      "homepage": "https://vibeproductions.app/mcp",
+      "category": "productivity",
+      "keywords": [
+        "video",
+        "ai-video",
+        "drama",
+        "storytelling",
+        "mcp"
+      ]
+    }
+  ]
+}

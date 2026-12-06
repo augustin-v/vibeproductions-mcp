@@ -1,34 +1,23 @@
 # Installing the VibeProductions MCP server
 
-This is a remote MCP server. There is nothing to build or run locally.
+This is a remote MCP server with OAuth. There is nothing to build or run locally.
 
-1. Ask the user for their VibeProductions API key. They create it after signing in at https://vibeproductions.app/app/mcp (new accounts get free credits).
-2. Add this server to the MCP settings, replacing YOUR_API_KEY:
+1. Add this server to the MCP settings:
 
 ```json
 {
   "mcpServers": {
     "vibeproductions": {
       "type": "streamableHttp",
-      "url": "https://vibeproductions.app/api/mcp",
-      "headers": { "Authorization": "Bearer YOUR_API_KEY" }
+      "url": "https://vibeproductions.app/api/mcp"
     }
   }
 }
 ```
 
-If the client only supports stdio servers, use mcp-remote instead:
+2. The first call returns 401 with OAuth metadata. The client opens a browser window where the user signs in with Google or GitHub and clicks Allow (new accounts get free credits).
 
-```json
-{
-  "mcpServers": {
-    "vibeproductions": {
-      "command": "npx",
-      "args": ["-y", "mcp-remote", "https://vibeproductions.app/api/mcp", "--header", "Authorization:Bearer YOUR_API_KEY"]
-    }
-  }
-}
-```
+If the client does not support OAuth, ask the user for an API key (created at https://vibeproductions.app/app/mcp) and add `"headers": { "Authorization": "Bearer YOUR_API_KEY" }`. For stdio-only clients use `npx -y mcp-remote https://vibeproductions.app/api/mcp`.
 
 3. Check it works by calling `get_account`, which returns the plan and credit balance.
 

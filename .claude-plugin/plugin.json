@@ -1,0 +1,18 @@
+{
+  "name": "vibeproductions",
+  "version": "1.1.0",
+  "description": "Make vertical AI drama episodes: script, consistent cast, sets, storyboard, video, voices and captions.",
+  "author": {
+    "name": "VibeProductions",
+    "url": "https://vibeproductions.app"
+  },
+  "homepage": "https://vibeproductions.app/mcp",
+  "repository": "https://github.com/augustin-v/vibeproductions-mcp",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "ai-video",
+    "drama",
+    "mcp"
+  ]
+}

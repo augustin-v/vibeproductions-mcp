@@ -2,23 +2,55 @@
 
 <img src="logo.png" alt="VibeProductions" width="96" align="right" />
 
-Make vertical AI drama episodes from Claude Code, Claude Desktop, Cursor or any MCP client. One premise in, a finished 9:16 episode out: the script, a consistent cast, sets, storyboard, video clips, voices and captions.
+Make vertical AI drama episodes from Claude, ChatGPT, Claude Code, Cursor or any MCP client. One premise in, a finished 9:16 episode out: the script, a consistent cast, sets, storyboard, video clips, voices and captions.
 
 [VibeProductions](https://vibeproductions.app) is an AI drama maker for vertical micro dramas (CEO romance, revenge, werewolf, palace, anime and more). This server gives your agent the whole studio, on the same account, projects and credits.
 
 - **Endpoint:** `https://vibeproductions.app/api/mcp` (remote, streamable HTTP)
-- **Auth:** `Authorization: Bearer YOUR_API_KEY`. Sign in at [vibeproductions.app](https://vibeproductions.app) and create a key on the [MCP server page](https://vibeproductions.app/app/mcp). New accounts get free credits.
+- **Auth:** OAuth 2.1. Add the URL and sign in with your VibeProductions account when your app asks. New accounts get free credits. API keys from the [MCP server page](https://vibeproductions.app/app/mcp) also work, for scripts and clients without sign-in.
 - **Docs:** [vibeproductions.app/mcp](https://vibeproductions.app/mcp)
 
 ## Install
 
+### Claude (claude.ai, Desktop, mobile)
+
+Settings > Connectors > Add custom connector, paste `https://vibeproductions.app/api/mcp`, then sign in.
+
+### ChatGPT
+
+Settings > Apps > Create app (developer mode), paste `https://vibeproductions.app/api/mcp`, choose OAuth, then sign in.
+
 ### Claude Code
 
 ```bash
-claude mcp add --transport http vibeproductions https://vibeproductions.app/api/mcp --header "Authorization: Bearer YOUR_API_KEY"
+claude mcp add --transport http vibeproductions https://vibeproductions.app/api/mcp
 ```
 
-### Cursor, Claude Desktop, Windsurf, VS Code and other clients
+Then run `/mcp` and pick VibeProductions to sign in. Or install it as a plugin:
+
+```bash
+/plugin marketplace add augustin-v/vibeproductions-mcp
+/plugin install vibeproductions@vibeproductions
+```
+
+### Cursor, VS Code, Windsurf and other clients
+
+```json
+{
+  "mcpServers": {
+    "vibeproductions": {
+      "type": "http",
+      "url": "https://vibeproductions.app/api/mcp"
+    }
+  }
+}
+```
+
+The client opens a browser window to sign in the first time.
+
+### API key
+
+For scripts and clients without OAuth, create a key at [vibeproductions.app/app/mcp](https://vibeproductions.app/app/mcp) and send `Authorization: Bearer YOUR_API_KEY`:
 
 ```json
 {
@@ -32,19 +64,7 @@ claude mcp add --transport http vibeproductions https://vibeproductions.app/api/
 }
 ```
 
-Clients that only speak stdio can use [mcp-remote](https://www.npmjs.com/package/mcp-remote):
-
-```json
-{
-  "mcpServers": {
-    "vibeproductions": {
-      "command": "npx",
-      "args": ["-y", "mcp-remote", "https://vibeproductions.app/api/mcp", "--header", "Authorization:Bearer ${VIBEPRODUCTIONS_API_KEY}"],
-      "env": { "VIBEPRODUCTIONS_API_KEY": "YOUR_API_KEY" }
-    }
-  }
-}
-```
+Clients that only speak stdio can use [mcp-remote](https://www.npmjs.com/package/mcp-remote): `npx -y mcp-remote https://vibeproductions.app/api/mcp` (it handles the sign-in).
 
 ## Tools
 
@@ -72,5 +92,6 @@ Scripts are free. Pictures and video use credits: new accounts get free credits,
 
 - Website: https://vibeproductions.app
 - MCP docs: https://vibeproductions.app/mcp
+- Privacy: https://vibeproductions.app/privacy
 - Terms: https://vibeproductions.app/terms
 - Content policy: https://vibeproductions.app/content-policy
