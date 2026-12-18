@@ -1,5 +1,7 @@
 # VibeProductions MCP server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-augustin-v-vibeproductions-mcp-7031115a/badge.svg)](https://www.tensorblock.co/mcp/servers/github-augustin-v-vibeproductions-mcp-7031115a)
+
 <img src="logo.png" alt="VibeProductions" width="96" align="right" />
 
 Make vertical AI drama episodes from Claude, ChatGPT, Claude Code, Cursor or any MCP client. One premise in, a finished 9:16 episode out: the script, a consistent cast, sets, storyboard, video clips, voices and captions.
